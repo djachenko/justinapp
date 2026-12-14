@@ -1,13 +1,31 @@
-# JustinApp
+# JustinApp — Project Guide
 
-iOS 18+ SwiftUI application combining independent feature modules in one installation.
+## Назначение
 
-- Open `justinapp.xcodeproj`, scheme `justinapp`.
-- `justinapp/` contains the app shell and feature tabs. Keep feature logic in its owning package.
-- `justinappWidgets/` is the thin WidgetKit extension using PhotochemWidgetsUI.
-- Photochem is a remote Swift package; keep the resolved dependency lockfile committed.
-- Create modules when their tab first appears and retain them across view updates.
-- Preserve each module's own navigation, dependency container and data store.
-- Follow system appearance and use standard SwiftUI navigation and controls.
-- Validate app and extension with a simulator build and exercise the affected integration.
-- Use task branches and Conventional Commits. Publishing requires an explicit request.
+iOS-приложение, объединяющее независимые модули в одной установке. Первый модуль — Photochem: журнал химии, расчёт времени проявки и таймер с Live Activity.
+
+## Стек и структура
+
+- Swift 6, iOS 18+, SwiftUI, ActivityKit и WidgetKit.
+- `justinapp.xcodeproj`, схема `justinapp` — приложение и расширение.
+- `justinapp/` — оболочка, вкладки и подключение модулей.
+- `Appa/` — протокол модуля, используемый оболочкой.
+- `justinappWidgets/` — тонкое расширение с виджетом Photochem.
+- Photochem подключён как удалённый Swift-пакет; `Package.resolved` хранится в репозитории.
+- `scripts/` — сборка и проверка IPA, метаданные AltStore и выпуск версий; `scripts/tests/` — тесты скриптов.
+
+## Архитектура
+
+Бизнес-логика остаётся в пакетах модулей. Каждый модуль сохраняет собственную навигацию, контейнер зависимостей и хранилище данных. Создавайте модули при первом открытии вкладки и сохраняйте их при обновлении представлений. Используйте стандартные элементы SwiftUI и системное оформление.
+
+## Проверки
+
+Открывайте `justinapp.xcodeproj`, схема `justinapp`. Приложение и расширение проверяйте сборкой для симулятора, а затронутую интеграцию — запуском соответствующего сценария. Собственных тестов Swift в схеме пока нет.
+
+Запуск тестов скриптов: `python3 -B -m unittest discover -s scripts/tests`. Линтер: `swiftlint` из корня. Локальная сборка неподписанного IPA: `bash scripts/build-release-ipa.sh build/ipa 0.1.0`.
+
+Workflows в `.github/workflows/` проверяют код при push, собирают IPA для pull request и управляют релизом после изменения `master`. Для релиза и синхронизации источника требуются настройки GitHub App и репозитория.
+
+## Git
+
+Используйте ветки задач и Conventional Commits на английском. Версиями и тегами управляет release workflow; не меняйте их вручную. Публикация требует отдельного поручения.
