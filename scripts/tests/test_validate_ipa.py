@@ -13,9 +13,9 @@ SCRIPT = Path(__file__).resolve().parents[1] / "validate_ipa.py"
 class ValidateIPATests(unittest.TestCase):
     def make_ipa(self, path, widget_version="0.1.0"):
         common = {"CFBundleVersion": "1", "CFBundleSupportedPlatforms": ["iPhoneOS"]}
-        app = {**common, "CFBundleIdentifier": "siberia.djachenko.justinapp",
+        app = {**common, "CFBundleIdentifier": "siberia.djachenko.ios.justin",
                "CFBundleShortVersionString": "0.1.0", "NSSupportsLiveActivities": True}
-        widget = {**common, "CFBundleIdentifier": "siberia.djachenko.justinapp.widgets",
+        widget = {**common, "CFBundleIdentifier": "siberia.djachenko.ios.justin.widgets",
                   "CFBundleShortVersionString": widget_version,
                   "NSExtension": {"NSExtensionPointIdentifier": "com.apple.widgetkit-extension"}}
         with zipfile.ZipFile(path, "w") as archive:

@@ -35,8 +35,8 @@ with zipfile.ZipFile(ipa) as archive:
     for path in (f"{app_path}/Info.plist", extension_path):
         info = plistlib.loads(archive.read(path))
 
-        expected_id = ("siberia.djachenko.justinapp.widgets" if path == extension_path
-                       else "siberia.djachenko.justinapp")
+        expected_id = ("siberia.djachenko.ios.justin.widgets" if path == extension_path
+                       else "siberia.djachenko.ios.justin")
         if info.get("CFBundleIdentifier") != expected_id:
             sys.exit(f"{path} bundle identifier does not match {expected_id}.")
 
