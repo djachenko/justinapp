@@ -1,0 +1,7 @@
+ignore_merge_commits = true
+
+[changelog]
+authors = []
+
+[commit_types]
+deps = { changelog_title = "Dependencies", bump_patch = true }

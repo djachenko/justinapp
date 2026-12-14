@@ -1,0 +1,12 @@
+parent_config: .swiftlint_base.yml
+
+# Warnings do not fail the lint: there is a backlog of them. Set to true once
+# it is cleaned up. It is here and not in the base because SwiftLint does not
+# inherit strict through parent_config.
+strict: false
+
+switch_case_alignment:
+  indented_cases: true
+
+analyzer_rules:
+  - explicit_self

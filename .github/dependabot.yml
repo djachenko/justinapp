@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: swift
+    directory: /
+    target-branch: master
+    schedule:
+      interval: cron
+      cronjob: "0 0 * * *"
+      timezone: Asia/Novosibirsk
+    cooldown:
+      exclude:
+        - "*"
+    commit-message:
+      prefix: "deps"

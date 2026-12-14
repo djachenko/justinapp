@@ -543,7 +543,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/djachenko/photochem.git";
 			requirement = {
-				kind = upToNextMinorVersion;
+				kind = versionRange;
+				maximumVersion = 999.0.0;
 				minimumVersion = 0.2.0;
 			};
 		};
