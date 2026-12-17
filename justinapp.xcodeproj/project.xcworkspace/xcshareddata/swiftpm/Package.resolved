@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/djachenko/photochem.git",
       "state" : {
-        "revision" : "8f1d9cd27df8a28d34038942d8ae0f61286ed4f0",
-        "version" : "0.2.0"
+        "revision" : "d0fcb6b8f0c92b311733c696dfb3e160f2f47e04",
+        "version" : "0.3.0"
       }
     },
     {
